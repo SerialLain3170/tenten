@@ -34,9 +34,9 @@ setopt share_history
 ## hisotry search
 autoload history-search-end
 zle -N history-beginning-search-backward-end history-search-end
-zle -N hisotry-beginning-search-forward-end hisotry-search-end
-bindkey "^P" hisotry-beginning-search-backward-end
-bindkey "^N" hisotry-beginning-search-forward-end
+zle -N history-beginning-search-forward-end history-search-end
+bindkey "^P" history-beginning-search-backward-end
+bindkey "^N" history-beginning-search-forward-end
 #setopt APPEND_HISTORY
 ## for sharing history between zsh processes
 #setopt INC_APPEND_HISTORY
@@ -84,7 +84,7 @@ alias -s {gz,tgz,zip,lzh,bz2,tbz,Z,tar,arj,xz}=extract
 source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 source ~/cli/macro.sh
 
-. $HOME/.asdf/asdf.sh
+export PATH="$HOME/.local/bin:$PATH"
 function peco-src () {
   local selected_dir=$(ghq list -p | peco --prompt="repositories >" --query "$LBUFFER")
   if [ -n "$selected_dir" ]; then
